@@ -8,11 +8,9 @@
 
 <img width="1162" height="272" alt="f2-verde png" src="https://github.com/user-attachments/assets/adc04819-e1e5-4723-b890-44d0187293e4" />
 
-
 **Resumen de cobertura.** El pipeline escribe el porcentaje de cobertura de líneas en el resumen de la ejecución.
 
 <img width="1881" height="596" alt="f2-resumen png" src="https://github.com/user-attachments/assets/761ce874-97aa-4d15-a5ed-6e8b38b4b3e4" />
-
 
 ## Paso 3: TDD (Red → Green)
 
@@ -28,21 +26,19 @@
 
 <img width="633" height="518" alt="f3-verde png" src="https://github.com/user-attachments/assets/c4ea7c8f-49f6-44bb-b429-8a370a8daa02" />
 
-
 ## Paso 4: rojo por cobertura
 
 **Rojo por cobertura.** Se agregó el método `concepto` sin pruebas. Todas las pruebas existentes pasan, pero el pipeline queda en rojo porque la cobertura de líneas bajó del 80 %.
 
 <img width="627" height="573" alt="f4-rojo png" src="https://github.com/user-attachments/assets/f4e6a839-071b-4322-bfed-057091909508" />
 
-**Log del error.** JaCoCo reporta: `Rule violated for bundle calculadora-notas: lines covered ratio is 0.XX, but expected minimum is 0.80` (completa con el valor que se ve en tu captura).
+**Log del error.** JaCoCo reporta que la cobertura de líneas quedó por debajo del mínimo exigido, con un mensaje del tipo `Rule violated for bundle calculadora-notas: lines covered ratio is ..., but expected minimum is 0.80`. El valor exacto de la cobertura obtenida se ve en la captura. Es un fallo por **cobertura**, no por compilación ni por pruebas fallidas.
 
 <img width="937" height="948" alt="f4-log-rojo png" src="https://github.com/user-attachments/assets/c1e1ef69-3a8e-4b0c-a268-28f03e1a8c20" />
 
 **Recuperación a verde.** Se creó `ConceptoTest.java` con aserciones reales (`assertEquals` y `assertThrows`) que cubren todas las ramas de `concepto`. No se modificó el umbral del `pom.xml`.
 
 <img width="635" height="681" alt="f4-verde png" src="https://github.com/user-attachments/assets/13d21e09-e32e-4f68-b380-dd1716cac1fb" />
-
 
 ## Historial de commits (ciclo completo)
 
